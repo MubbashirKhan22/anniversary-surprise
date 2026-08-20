@@ -8,270 +8,290 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-html {
-    scroll-behavior: smooth;
+html{
+    scroll-behavior:smooth;
 }
 
-body {
+body{
     background:
-        radial-gradient(circle at top, #52091f 0%, #1b030d 45%, #050107 100%);
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    overflow-x: hidden;
+    radial-gradient(circle at top,#52091f 0%,#1b030d 45%,#050107 100%);
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
 }
 
-/* Floating Hearts */
-.hearts {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 1;
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
 }
 
-.heart {
-    position: absolute;
-    bottom: -60px;
-    color: #ff4f81;
-    font-size: 20px;
-    animation: floatHeart linear infinite;
-    opacity: 0;
-    filter: drop-shadow(0 0 8px #ff2d68);
+.heart{
+    position:absolute;
+    bottom:-60px;
+    color:#ff4f81;
+    font-size:20px;
+    animation:floatHeart linear infinite;
+    opacity:0;
+    filter:drop-shadow(0 0 8px #ff2d68);
 }
 
-@keyframes floatHeart {
-    0% {
-        transform: translateY(0) rotate(0deg) scale(.7);
-        opacity: 0;
+@keyframes floatHeart{
+    0%{
+        transform:translateY(0) rotate(0deg) scale(.7);
+        opacity:0;
     }
-
-    10% {
-        opacity: .8;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg) scale(1.3);
-        opacity: 0;
+    10%{opacity:.8;}
+    100%{
+        transform:translateY(-110vh) rotate(360deg) scale(1.3);
+        opacity:0;
     }
 }
 
-main {
-    position: relative;
-    z-index: 2;
+main{
+    position:relative;
+    z-index:2;
 }
 
-/* Hero */
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 30px;
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px;
 }
 
-.hero-content {
-    max-width: 900px;
-    animation: heroAppear 2s ease;
+.hero-content{
+    max-width:900px;
+    animation:appear 2s ease;
 }
 
-.small-title {
-    letter-spacing: 6px;
-    text-transform: uppercase;
-    color: #ff9db8;
-    font-size: 13px;
-    margin-bottom: 20px;
+.small-title{
+    letter-spacing:6px;
+    text-transform:uppercase;
+    color:#ff9db8;
+    font-size:13px;
+    margin-bottom:20px;
 }
 
-.hero h1 {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(70px, 12vw, 150px);
-    font-weight: 400;
-    color: #fff;
+.hero h1{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(70px,12vw,150px);
+    font-weight:400;
     text-shadow:
-        0 0 15px rgba(255, 71, 120, .8),
-        0 0 45px rgba(255, 30, 90, .5);
+    0 0 15px rgba(255,71,120,.8),
+    0 0 45px rgba(255,30,90,.5);
 }
 
-.hero h2 {
-    font-family: 'Dancing Script', cursive;
-    font-size: clamp(28px, 5vw, 55px);
-    color: #ffd3df;
-    margin-top: -15px;
+.hero h2{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(28px,5vw,55px);
+    color:#ffd3df;
 }
 
-.hero p {
-    max-width: 650px;
-    margin: 30px auto;
-    color: #e7cbd3;
-    line-height: 1.9;
-    font-size: 16px;
+.hero p{
+    max-width:650px;
+    margin:30px auto;
+    color:#e7cbd3;
+    line-height:1.9;
 }
 
-.open-btn {
-    display: inline-block;
-    padding: 15px 35px;
-    border-radius: 50px;
-    color: white;
-    text-decoration: none;
-    border: 1px solid rgba(255,255,255,.25);
-    background: linear-gradient(135deg, #ff3f75, #a4003c);
-    box-shadow: 0 10px 40px rgba(255,0,80,.3);
-    transition: .4s;
+.btn{
+    display:inline-block;
+    padding:15px 30px;
+    margin:8px;
+    border-radius:50px;
+    color:white;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,.25);
+    background:linear-gradient(135deg,#ff3f75,#a4003c);
+    box-shadow:0 10px 40px rgba(255,0,80,.3);
+    transition:.4s;
+    cursor:pointer;
 }
 
-.open-btn:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 15px 50px rgba(255,0,80,.55);
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
 }
 
-/* Sections */
-.section {
-    min-height: 100vh;
-    padding: 100px 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.section{
+    min-height:100vh;
+    padding:100px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.section-inner {
-    width: 100%;
-    max-width: 1000px;
-    text-align: center;
+.section-inner{
+    width:100%;
+    max-width:1100px;
+    text-align:center;
 }
 
-.section-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(50px, 8vw, 90px);
-    color: #ffb4c9;
-    text-shadow: 0 0 20px rgba(255,50,110,.4);
-    margin-bottom: 20px;
+.section-title{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(50px,8vw,90px);
+    color:#ffb4c9;
+    text-shadow:0 0 20px rgba(255,50,110,.4);
+    margin-bottom:20px;
 }
 
-.subtitle {
-    color: #d9b9c4;
-    font-size: 15px;
-    margin-bottom: 45px;
+.subtitle{
+    color:#d9b9c4;
+    margin-bottom:45px;
 }
 
-/* Memory Cards */
-.memory {
-    margin: 50px auto;
-    padding: 30px;
-    max-width: 850px;
-    background: rgba(255,255,255,.045);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 25px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 20px 70px rgba(0,0,0,.35);
+.music-box{
+    max-width:700px;
+    margin:30px auto 70px;
+    padding:25px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:25px;
+    backdrop-filter:blur(12px);
 }
 
-.memory-icon {
-    font-size: 50px;
-    margin-bottom: 15px;
+.music-box h3{
+    font-family:'Dancing Script',cursive;
+    color:#ff9ab5;
+    font-size:32px;
+    margin-bottom:15px;
 }
 
-.memory h3 {
-    font-family: 'Dancing Script', cursive;
-    color: #ff91ae;
-    font-size: 38px;
-    margin-bottom: 15px;
+audio{
+    width:100%;
+    margin-top:15px;
 }
 
-.memory p {
-    color: #e6d2d8;
-    line-height: 1.9;
-    font-size: 16px;
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
 }
 
-/* Quotes */
-.quote {
-    max-width: 800px;
-    margin: 50px auto;
-    padding: 45px 30px;
-    border-top: 1px solid rgba(255,255,255,.15);
-    border-bottom: 1px solid rgba(255,255,255,.15);
+.photo-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+    transition:.4s;
 }
 
-.quote p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(28px, 4vw, 42px);
-    line-height: 1.5;
-    font-style: italic;
-    color: #fff1f5;
+.photo-card:hover{
+    transform:translateY(-8px) scale(1.02);
 }
 
-/* Final */
-.final {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px;
+.photo-card img{
+    width:100%;
+    height:280px;
+    display:block;
+    object-fit:cover;
+    transition:.5s;
 }
 
-.final-box {
-    max-width: 850px;
+.photo-card:hover img{
+    transform:scale(1.08);
 }
 
-.final h2 {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(65px, 11vw, 130px);
-    color: #ff759c;
-    text-shadow: 0 0 35px rgba(255,50,110,.7);
+.photo-number{
+    position:absolute;
+    bottom:10px;
+    left:10px;
+    background:rgba(0,0,0,.65);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
 }
 
-.final p {
-    font-family: 'Dancing Script', cursive;
-    font-size: clamp(25px, 4vw, 45px);
-    color: #ffe0e8;
-    line-height: 1.5;
+.quote{
+    max-width:800px;
+    margin:50px auto;
+    padding:45px 30px;
+    border-top:1px solid rgba(255,255,255,.15);
+    border-bottom:1px solid rgba(255,255,255,.15);
 }
 
-.signature {
-    margin-top: 35px;
-    color: #ff9ab5;
-    font-family: 'Great Vibes', cursive;
-    font-size: 45px;
+.quote p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(28px,4vw,42px);
+    line-height:1.5;
+    font-style:italic;
+    color:#fff1f5;
 }
 
-/* Animation */
-@keyframes heroAppear {
-    from {
-        opacity: 0;
-        transform: translateY(40px);
+.final{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+.final-box{
+    max-width:850px;
+}
+
+.final h2{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(65px,11vw,130px);
+    color:#ff759c;
+    text-shadow:0 0 35px rgba(255,50,110,.7);
+}
+
+.final p{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(25px,4vw,45px);
+    color:#ffe0e8;
+    line-height:1.5;
+}
+
+.signature{
+    margin-top:35px;
+    color:#ff9ab5;
+    font-family:'Great Vibes',cursive;
+    font-size:45px;
+}
+
+.loading{
+    color:#ffb4c9;
+    padding:30px;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(40px);
     }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    to{
+        opacity:1;
+        transform:translateY(0);
     }
 }
 
-/* Mobile */
-@media(max-width:600px) {
-
-    .hero {
-        padding: 20px;
+@media(max-width:600px){
+    .hero{padding:20px;}
+    .section{padding:80px 15px;}
+    .gallery{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
     }
-
-    .memory {
-        padding: 25px 18px;
-    }
-
-    .section {
-        padding: 80px 15px;
+    .photo-card img{
+        height:180px;
     }
 }
 </style>
@@ -279,9 +299,7 @@ main {
 
 <body>
 
-<!-- FLOATING HEARTS -->
 <div class="hearts">
-
     <span class="heart" style="left:5%;animation-duration:9s;">♥</span>
     <span class="heart" style="left:15%;animation-duration:12s;animation-delay:2s;">♡</span>
     <span class="heart" style="left:25%;animation-duration:8s;animation-delay:4s;">♥</span>
@@ -292,14 +310,11 @@ main {
     <span class="heart" style="left:75%;animation-duration:11s;animation-delay:4s;">♡</span>
     <span class="heart" style="left:85%;animation-duration:8s;animation-delay:1s;">♥</span>
     <span class="heart" style="left:95%;animation-duration:13s;animation-delay:3s;">♡</span>
-
 </div>
 
 <main>
 
-<!-- OPENING PAGE -->
 <section class="hero">
-
     <div class="hero-content">
 
         <div class="small-title">
@@ -315,125 +330,195 @@ main {
             because some feelings are too beautiful to fit into ordinary words.
         </p>
 
-        <a href="#story" class="open-btn">
+        <a href="#story" class="btn">
             Open My Heart ❤️
         </a>
 
-    </div>
+        <a href="#memories" class="btn">
+            Our Memories 📸
+        </a>
 
+    </div>
 </section>
 
-
-<!-- STORY SECTION -->
 <section class="section" id="story">
+<div class="section-inner">
 
-    <div class="section-inner">
+    <h2 class="section-title">
+        Our Beautiful Story
+    </h2>
 
-        <h2 class="section-title">
-            Our Beautiful Story
-        </h2>
+    <p class="subtitle">
+        Every picture has a memory. Every memory has a feeling. ❤️
+    </p>
 
-        <p class="subtitle">
-            Every picture has a memory. Every memory has a feeling. ❤️
-        </p>
+    <div class="music-box">
 
-
-        <div class="memory">
-
-            <div class="memory-icon">🌹</div>
-
-            <h3>Our First Memory</h3>
-
-            <p>
-                Our special memories will be placed here...
-                and every picture will have its own beautiful story.
-            </p>
-
-        </div>
-
-
-        <div class="memory">
-
-            <div class="memory-icon">💕</div>
-
-            <h3>A Beautiful Moment</h3>
-
-            <p>
-                Some moments are small, but they stay in our hearts forever.
-            </p>
-
-        </div>
-
-
-        <div class="memory">
-
-            <div class="memory-icon">✨</div>
-
-            <h3>More Memories To Come</h3>
-
-            <p>
-                This is only the beginning of our little love story.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- QUOTES -->
-<section class="section">
-
-    <div class="section-inner">
-
-        <h2 class="section-title">
-            Just For You
-        </h2>
-
-        <div class="quote">
-
-            <p>
-                Some people come into your life and become a beautiful part of your forever.
-            </p>
-
-        </div>
-
-        <div class="quote">
-
-            <p>
-                And then there is you... the person who makes my world feel complete.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- FINAL MESSAGE -->
-<section class="final">
-
-    <div class="final-box">
-
-        <h2>Sadaf Jaan ❤️</h2>
+        <h3>Our Song 🎵</h3>
 
         <p>
-            No matter how many memories we make,
-            I will always want one more with you.
+            This song is just for you, Sadaf Jaan ❤️
         </p>
 
-        <div class="signature">
-            Forever Yours,<br>
-            JANII ❤️
-        </div>
+        <audio controls id="song">
+            <source id="songSource" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <br>
+
+        <button class="btn" onclick="playSong()">
+            ▶ Play Our Song ❤️
+        </button>
 
     </div>
+
+    <div class="quote">
+        <p>
+            Some people come into your life and become a beautiful part of your forever.
+        </p>
+    </div>
+
+    <div class="quote">
+        <p>
+            And then there is you... the person who makes my world feel complete.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<section class="section" id="memories">
+<div class="section-inner">
+
+    <h2 class="section-title">
+        Our Memories 📸
+    </h2>
+
+    <p class="subtitle">
+        34 beautiful memories of us ❤️
+    </p>
+
+    <div id="gallery" class="gallery">
+        <div class="loading">
+            Loading our memories... ❤️
+        </div>
+    </div>
+
+</div>
+</section>
+
+<section class="final">
+
+<div class="final-box">
+
+    <h2>Sadaf Jaan ❤️</h2>
+
+    <p>
+        No matter how many memories we make,
+        I will always want one more with you.
+    </p>
+
+    <div class="signature">
+        Forever Yours,<br>
+        JANII ❤️
+    </div>
+
+</div>
 
 </section>
 
 </main>
+
+<script>
+
+const username = "MubbashirKhan22";
+const repository = "anniversary-surprise";
+const branch = "main";
+
+const apiURL =
+`https://api.github.com/repos/${username}/${repository}/contents/?ref=${branch}`;
+
+const rawURL =
+`https://raw.githubusercontent.com/${username}/${repository}/${branch}/`;
+
+const songName =
+"Tu Chahiye Bajrangi Bhaijaan 128 Kbps.mp3";
+
+async function loadFiles(){
+
+    try{
+
+        const response = await fetch(apiURL);
+
+        if(!response.ok){
+            throw new Error("Could not load files");
+        }
+
+        const files = await response.json();
+
+        const images = files.filter(file =>
+            file.type === "file" &&
+            /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+        );
+
+        const gallery = document.getElementById("gallery");
+
+        gallery.innerHTML = "";
+
+        images.forEach((file,index)=>{
+
+            const card = document.createElement("div");
+            card.className = "photo-card";
+
+            const img = document.createElement("img");
+
+            img.src = rawURL + encodeURIComponent(file.name).replace(/%2F/g,"/");
+            img.alt = `Our Memory ${index + 1}`;
+            img.loading = "lazy";
+
+            const number = document.createElement("div");
+            number.className = "photo-number";
+            number.textContent = `Memory ${index + 1} ❤️`;
+
+            card.appendChild(img);
+            card.appendChild(number);
+
+            gallery.appendChild(card);
+
+        });
+
+        const song =
+            rawURL + encodeURIComponent(songName).replace(/%2F/g,"/");
+
+        document.getElementById("songSource").src = song;
+        document.getElementById("song").load();
+
+    }catch(error){
+
+        document.getElementById("gallery").innerHTML =
+        `<div class="loading">
+            Photos load nahi ho sakin 😔<br>
+            Please refresh the page.
+        </div>`;
+
+        console.error(error);
+    }
+}
+
+function playSong(){
+
+    const song = document.getElementById("song");
+
+    song.play().catch(()=>{
+        alert("Please press the Play button on the music player 🎵");
+    });
+
+}
+
+loadFiles();
+
+</script>
 
 </body>
 </html>
